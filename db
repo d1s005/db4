@@ -1,0 +1,14 @@
+SELECT DISTINCT t.Surname
+FROM Teachers t
+WHERE t.Id NOT IN (
+    SELECT l.TeacherId
+    FROM Lectures l
+    JOIN Schedules s ON s.LectureId = l.Id
+    WHERE s.DayOfWeek = 1
+);
+
+SELECT DISTINCT s.DayOfWeek
+FROM Schedules s
+JOIN LectureRooms lr ON lr.Id = s.LectureRoomId
+WHERE lr.Building = 6
+  AND lr.Name IN ('A311', 'A104');
